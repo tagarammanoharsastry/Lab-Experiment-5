@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Course Enrollment Management System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #f4f7f9;
+      padding: 40px;
+      color: #222;
+    }
+    .card {
+      max-width: 480px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    h2 {
+      margin-top: 0;
+      color: #1a56db;
+      font-size: 20px;
+    }
+    select {
+      padding: 6px 12px;
+      font-size: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-left: 8px;
+    }
+    ul {
+      margin-top: 20px;
+      padding-left: 20px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Online Course Enrollment Management</h2>
+
+    <!-- (c) Department Dropdown -->
+    <label for="deptSelect"><strong>Select Department:</strong></label>
+    <select id="deptSelect" onchange="displayEnrollments()">
+      <option value="CSE">CSE</option>
+      <option value="IT">IT</option>
+    </select>
+
+    <!-- Dynamic Output Display -->
+    <ul id="output"></ul>
+  </div>
+
+  <script>
+    // (a) Array of Objects Creation
+    const enrollments = [
+      { studentName: "Arun", rollNumber: "101", courseName: "JavaScript", department: "CSE", status: "Enrolled" },
+      { studentName: "Priya", rollNumber: "102", courseName: "React JS", department: "CSE", status: "Enrolled" },
+      { studentName: "Kumar", rollNumber: "103", courseName: "JavaScript", department: "CSE", status: "Pending" },
+      { studentName: "Divya", rollNumber: "104", courseName: "Python", department: "IT", status: "Enrolled" },
+      { studentName: "Ravi", rollNumber: "105", courseName: "Python", department: "IT", status: "Enrolled" }
+    ];
+
+    function displayEnrollments() {
+      const selectedDept = document.getElementById("deptSelect").value;
+      const targetCourse = selectedDept === "CSE" ? "JavaScript" : "Python";
+
+      // (b) 2. Use filter() to retrieve students belonging to a selected department
+      const deptStudents = enrollments.filter(s => s.department === selectedDept);
+
+      // All student names in the selected department
+      const allStudentNames = deptStudents.map(s => s.studentName);
+
+      // (b) 3. Use map() to display student names enrolled in a particular course
+      const courseStudents = deptStudents
+        .filter(s => s.courseName === targetCourse)
+        .map(s => s.studentName);
+
+      // (b) 4. Use reduce() to count the enrolled students in a particular course
+      const enrolledCount = deptStudents.reduce((count, s) => {
+        return (s.courseName === targetCourse && s.status === "Enrolled") ? count + 1 : count;
+      }, 0);
+
+      // (c) 5. Dynamically display filtered student records, names, and enrollment count
+      document.getElementById("output").innerHTML = `
+        <li><strong>Selected Department:</strong> ${selectedDept}</li>
+        <li><strong>Students:</strong> ${allStudentNames.join(", ")}</li>
+        <li><strong>${targetCourse} Students:</strong> ${courseStudents.join(", ")}</li>
+        <li><strong>Total Enrolled in ${targetCourse}:</strong> ${enrolledCount}</li>
+      `;
+    }
+
+    // Load default output on page open
+    displayEnrollments();
+  </script>
+
+</body>
+</html>
